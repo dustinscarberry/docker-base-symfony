@@ -40,7 +40,7 @@ RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin
   && apk add --no-cache libaio gcompat \
   && curl -fSLO "https://download.oracle.com/otn_software/linux/instantclient/2326400/instantclient-basiclite-linux.x64-23.26.4.0.0.zip" \
   && curl -fSLO "https://download.oracle.com/otn_software/linux/instantclient/2326400/instantclient-sdk-linux.x64-23.26.4.0.0.zip" \
-  && unzip -o instantclient-basic-linux.x64-23.26.4.0.0.zip \
+  && unzip -o instantclient-basiclite-linux.x64-23.26.4.0.0.zip \
   && unzip -o instantclient-sdk-linux.x64-23.26.4.0.0.zip \
   && mkdir -p /opt/oracle \
   && mv instantclient_23_26 /opt/oracle/instantclient \
