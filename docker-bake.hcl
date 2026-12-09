@@ -14,6 +14,10 @@ variable "PHP85_VERSION" {
   default = "php:8.5.13-fpm-alpine"
 }
 
+variable "PHP86_VERSION" {
+  default = "php:8.6.0-fpm-alpine"
+}
+
 target "base" {
   context = "."
   dockerfile = "images/base.dockerfile"
@@ -27,15 +31,7 @@ target "extra" {
 }
 
 group "default" {
-  targets = ["8_2", "8_3", "8_4", "8_5", "8_2_extra", "8_3_extra", "8_4_extra", "8_5_extra"]
-}
-
-target "8_2" {
-  inherits = ["base"]
-  args = {
-    PHP_VERSION = "${PHP82_VERSION}"
-  }
-  tags = ["dustinscarberry/symfony:php8.2"]
+  targets = ["8_3", "8_4", "8_5", "8_3_extra", "8_4_extra", "8_5_extra"]
 }
 
 target "8_3" {
@@ -62,12 +58,12 @@ target "8_5" {
   tags = ["dustinscarberry/symfony:php8.5"]
 }
 
-target "8_2_extra" {
-  inherits = ["extra"]
+target "8_6" {
+  inherits = ["base"]
   args = {
-    PHP_VERSION = "${PHP82_VERSION}"
+    PHP_VERSION = "${PHP86_VERSION}"
   }
-  tags = ["dustinscarberry/symfony:php8.2-extra"]
+  tags = ["dustinscarberry/symfony:php8.6"]
 }
 
 target "8_3_extra" {
@@ -92,4 +88,12 @@ target "8_5_extra" {
     PHP_VERSION = "${PHP85_VERSION}"
   }
   tags = ["dustinscarberry/symfony:php8.5-extra"]
+}
+
+target "8_6_extra" {
+  inherits = ["base"]
+  args = {
+    PHP_VERSION = "${PHP86_VERSION}"
+  }
+  tags = ["dustinscarberry/symfony:php8.6-extra"]
 }

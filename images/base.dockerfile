@@ -22,10 +22,23 @@ RUN chmod -R +x /etc/cont-init.d/migrations.sh
 # add composer installer
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
-# install php extensions
-ADD https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
-RUN chmod +x /usr/local/bin/install-php-extensions && \
-    install-php-extensions imagick mysqli pdo_mysql gmp gd intl zip exif soap opcache redis
+# install included php extensions
+RUN apk add --no-cache --virtual .build-deps zlib-dev libpng-dev libwebp-dev libjpeg-turbo-dev freetype-dev gmp-dev icu-dev libzip-dev libxml2-dev \
+  && apk add --no-cache zlib libpng libwebp libjpeg freetype gmp icu libzip libxml2 \
+  && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
+  && docker-php-ext-install gd mysqli pdo_mysql gmp intl zip exif soap \
+  && if ! php -m | grep -qi opcache; then \
+    docker-php-ext-install opcache; \
+  fi \
+  && apk del .build-deps
+
+# install external php extensions
+RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+  apk add --no-cache --virtual .build-deps $PHPIZE_DEPS imagemagick-dev \
+  && pie install phpredis/phpredis \
+  && apk add --no-cache imagemagick \
+  && pie install imagick/imagick \
+  && apk del .build-deps
 
 # copy php.ini
 COPY php.ini "$PHP_INI_DIR/php.ini"
