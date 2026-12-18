@@ -1,21 +1,17 @@
-variable "PHP82_VERSION" {
-  default = "php:8.2.36-fpm-alpine"
-}
-
 variable "PHP83_VERSION" {
-  default = "php:8.3.37-fpm-alpine"
+  default = "php:8.3.38-fpm-alpine"
 }
 
 variable "PHP84_VERSION" {
-  default = "php:8.4.28-fpm-alpine"
+  default = "php:8.4.29-fpm-alpine"
 }
 
 variable "PHP85_VERSION" {
-  default = "php:8.5.13-fpm-alpine"
+  default = "php:8.5.14-fpm-alpine"
 }
 
 variable "PHP86_VERSION" {
-  default = "php:8.6.0-fpm-alpine"
+  default = "php:8.6.1-fpm-alpine"
 }
 
 target "base" {
